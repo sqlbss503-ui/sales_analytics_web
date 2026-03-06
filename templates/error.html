@@ -1,0 +1,55 @@
+sudo -u salesanalytics cat > /opt/sales_analytics_web/templates/error.html << 'EOF'
+{% extends "base.html" %}
+
+{% block title %}Error - Sales Analytics{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card border-danger shadow">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-exclamation-triangle"></i> 
+                        An Error Occurred
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-danger">
+                        <strong>Error:</strong> {{ error }}
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <h5>Debugging Tips:</h5>
+                        <ul class="mb-0">
+                            <li>Check the application logs for more details</li>
+                            <li>Verify database connection is working</li>
+                            <li>Ensure all required tables exist</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="mt-4 d-flex justify-content-between">
+                        <a href="/" class="btn btn-primary">
+                            <i class="fas fa-home"></i> Go to Dashboard
+                        </a>
+                        <button onclick="window.history.back()" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Go Back
+                        </button>
+                    </div>
+                </div>
+                <div class="card-footer text-muted">
+                    <small>Error occurred at: {{ now() if now else '' }}</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Log error to console for debugging
+    console.error("Dashboard error: {{ error|safe }}");
+</script>
+{% endblock %}
+EOF
